@@ -1,6 +1,6 @@
 # k-realtime-rtp
 
-K0544 · 媒体数据包 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0544 · 媒体数据包 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 3550 二进制 RTP 媒体包解包：校验版本 v=2、CSRC 列表边界、填充位 P 长度与载荷切分。
 
@@ -11,7 +11,7 @@ RFC 3550 二进制 RTP 媒体包解包：校验版本 v=2、CSRC 列表边界、
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_rtp;`：
 
 ```sh
-k add kense-labs/k-realtime-rtp --version "^0.1.0"
+k add kense-labs/k-realtime-rtp --version "^0.1.1"
 k lock
 k audit
 ```
