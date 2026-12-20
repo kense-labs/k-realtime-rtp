@@ -19,5 +19,24 @@ fn main() {
     let padded = "\xa0\x60\0\x03\0\0\0\x01\0\0\0\x01HI\0\x02";
     let r2 = realtime_rtp::unpack_packet(padded);
     assert(r2.ok && r2.payload_len == 2 && padded[r2.payload_offset..r2.payload_offset + 2] == "HI");
+    // diagnostic coverage
+    assert(realtime_rtp::rtp_diagnostic(0) == "ok");
+    assert(realtime_rtp::rtp_diagnostic(1) == "rtp_packet_too_short");
+    assert(realtime_rtp::rtp_diagnostic(2) == "unsupported_rtp_version");
+    assert(realtime_rtp::rtp_diagnostic(3) == "invalid_csrc_or_extension_bounds");
+    assert(realtime_rtp::rtp_diagnostic(4) == "invalid_rtp_padding");
+    assert(realtime_rtp::rtp_diagnostic(99) == "unknown_rtp_error");
+    assert(realtime_rtp::rtp_diagnostic(-1) == "unknown_rtp_error");
+    // edge coverage
+    let e4 = realtime_rtp::unpack_packet("\x81\x60\0\x01\0\0\0\x01\0\0\0\x01");
+    assert(!e4.ok && e4.rc == 3);
+    let e5 = realtime_rtp::unpack_packet("\x90\x60\0\x01\0\0\0\x01\0\0\0\x01");
+    assert(!e5.ok && e5.rc == 3);
+    let e6 = realtime_rtp::unpack_packet("\x90\x60\0\x01\0\0\0\x01\0\0\0\x01\xbe\xde\0\x01");
+    assert(!e6.ok && e6.rc == 3);
+    let r_ext = realtime_rtp::unpack_packet("\x90\x60\0\x01\0\0\0\x01\0\0\0\x01\xbe\xde\0\x01XXXXHI");
+    assert(r_ext.ok && r_ext.payload_offset == 20 && r_ext.payload_len == 2);
+    let e7 = realtime_rtp::unpack_packet("\xa0\x60\0\x01\0\0\0\x01\0\0\0\x01");
+    assert(!e7.ok && e7.rc == 4);
     print("E2E OK");
 }
