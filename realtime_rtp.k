@@ -1,6 +1,6 @@
 namespace realtime_rtp;
 import std;
-import .internal.core;
+import .internal.realtime_rtp_core;
 
 struct RtpPacket {
     ok:             bool = false,
@@ -43,7 +43,7 @@ fn unpack_packet(raw: const u8[:]) -> RtpPacket {
         if off + 4 > raw.len {
             return RtpPacket { ok: false, rc: 3, .. };
         }
-        let ext_words = core::u16_be(raw, off + 2);
+        let ext_words = realtime_rtp_core::u16_be(raw, off + 2);
         off += 4 + ext_words * 4;
         if off > raw.len {
             return RtpPacket { ok: false, rc: 3, .. };
@@ -66,9 +66,9 @@ fn unpack_packet(raw: const u8[:]) -> RtpPacket {
         rc:             0,
         payload_type:   b1 & 127,
         marker:         (b1 & 128) != 0,
-        seq:            core::u16_be(raw, 2),
-        timestamp:      core::u32_be(raw, 4),
-        ssrc:           core::u32_be(raw, 8),
+        seq:            realtime_rtp_core::u16_be(raw, 2),
+        timestamp:      realtime_rtp_core::u32_be(raw, 4),
+        ssrc:           realtime_rtp_core::u32_be(raw, 8),
         payload_offset: off,
         payload_len:    end - off,
     };

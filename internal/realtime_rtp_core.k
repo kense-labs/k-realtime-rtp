@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_rtp_core;
 import std;
 
 fn u16_be(b: const u8[:], off: i64) -> i64 {
