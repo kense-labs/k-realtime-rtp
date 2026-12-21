@@ -14,7 +14,7 @@ struct RtpPacket {
     payload_len:    i64  = 0,
 }
 
-fn rtp_diagnostic(rc: i64) -> const u8[:] {
+inline fn rtp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "rtp_packet_too_short"; }
     if rc == 2 { return "unsupported_rtp_version"; }
